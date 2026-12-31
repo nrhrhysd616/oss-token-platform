@@ -1,15 +1,10 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'bun:test'
 import { XRPLClient, getXRPLClient, closeXRPLClient } from '../src/lib/xrpl/client'
 import type { XRPLWallet } from '../src/lib/xrpl/config'
-import { getActiveIssuerWallet, getActiveTreasuryWallet } from '../src/lib/xrpl/config'
 import type { Payment } from 'xrpl'
 import { globalRateLimiter } from './helpers/rate-limiter'
-import {
-  checkTestAccountBalances,
-  showTestnetWarning,
-  showTestSummary,
-  warnIfLongRunning,
-} from './helpers/balance-checker'
+import { showTestnetWarning, showTestSummary, warnIfLongRunning } from './helpers/test-reporter'
+import { createFundedTestWallets } from './helpers/testnet-wallet'
 
 describe('XRPL Client Tests (Testnet)', () => {
   let startTime: number
@@ -22,19 +17,11 @@ describe('XRPL Client Tests (Testnet)', () => {
     startTime = Date.now()
     showTestnetWarning()
 
-    // テスト用ウォレットを取得
-    try {
-      issuerWallet = getActiveIssuerWallet()
-      treasuryWallet = getActiveTreasuryWallet()
-      console.log(`📝 Using issuer wallet: ${issuerWallet.address}`)
-      console.log(`📝 Using treasury wallet: ${treasuryWallet.address}`)
-    } catch (error) {
-      console.error('❌ Failed to get test wallets:', error)
-      throw error
-    }
-
-    // 残高チェック
-    await checkTestAccountBalances(50) // 最低50 XRP
+    // 入金済みの使い捨てウォレットを用意
+    ;[issuerWallet, treasuryWallet] = await createFundedTestWallets([
+      'test-issuer',
+      'test-treasury',
+    ])
 
     // テストファイル全体で一つのクライアントを使用
     client = getXRPLClient()
