@@ -1,0 +1,29 @@
+# プルリクエストのたびにシークレットの混入を検査する
+#
+# ローカルのpre-commitフックは --no-verify で飛ばせるため、CIでも検査する。
+# ジョブ名の gitleaks は、ブランチ保護（ruleset）の必須チェックと一致させること。
+# 変えたり paths で絞ったりすると、チェックが届かずPRをマージできなくなる。
+# @see https://github.com/gitleaks/gitleaks-action
+name: gitleaks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+# gitleaks-actionは検出内容をプルリクエストへコメントする
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  scan:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # ベースからHEADまでのコミット範囲を検査するため、全履歴を取得する
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
