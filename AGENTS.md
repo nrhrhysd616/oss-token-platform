@@ -13,7 +13,7 @@ Claude Code と Codex が共通で読む、このリポジトリの作業ルー�
 ## コマンド
 
 - パッケージ管理もスクリプト実行も `bun` を使う（`npm`・`yarn`・`pnpm` は使わない）
-- `bun run test` は `.env` のウォレットを使い、`XRPL_NETWORK` のネットワークへ実際にトランザクションを送信する。
+- `bun run test` はXRPL Testnetへ接続し、faucetから入金した使い捨てウォレットで実際にトランザクションを送信する。
   XRPLへの接続が不要な変更では、`bun test tests/token-utils.test.ts` のように対象ファイルを指定する
 - `db:reset:dev`・`auth:reset:dev`・`reset:dev`・`reset:dev:safe` はFirebaseのデータを全削除する。
   ユーザーから明示的に頼まれたときだけ実行する
