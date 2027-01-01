@@ -126,6 +126,27 @@ ngrok起動後に表示されるHTTPS URLを、[Xaman Developer Portal](https://
 3. 表示されたHTTPS URLをXaman Developer Portalに設定
 4. Xamanアプリでテスト実行
 
+### 7. XRPL Testnetがリセットされたときの復旧
+
+XRPL Testnetは不定期にリセットされ、口座・トラストライン・発行済みトークンがすべて消えます。プレビュー環境と開発環境では、次の手順で復旧します。
+
+1. `XRPL_RLUSD_ISSUER_TESTNET`を、[Ripple社のドキュメント](https://docs.ripple.com/products/stablecoin/developer-resources/rlusd-on-the-xrpl)にあるTestnetのアドレスに合わせる
+   - `.env`のほか、VercelとGitHub ActionsのPreview環境の値も更新する
+2. 消えたIssuer / Treasuryウォレットに、faucetから入金する
+   - アドレスは変えない。変えると、登録済みプロジェクトのトークンを発行できなくなる
+
+   ```bash
+   # .env のウォレットを復旧
+   bun run wallets:restore:testnet
+
+   # .env.preview のウォレットを復旧
+   bun --env-file=.env.preview scripts/restore-testnet-wallets.ts
+   ```
+
+3. 最後に表示されるXRP/RLUSDレートが、実際の相場から大きく外れていないか確認する
+   - 外れている場合は、`src/lib/pricing/rate-converter.ts`のTestnet用の倍率を見直す
+4. 寄付に使う個人のウォレットにも、[faucet](https://xrpl.org/resources/dev-tools/xrp-faucets)から入金し直す
+
 ## 🧪 テスト
 
 ### テストの実行
