@@ -41,7 +41,7 @@ cp .env.example .env
 
 ### 2. Firebase Admin SDK設定
 
-1. [Firebase Console](https://console.firebase.google.com/u/0/project/oss-token-platform/overview)にアクセス
+1. development環境の[Firebase Console](https://console.firebase.google.com/u/0/project/oss-token-platform-development/overview)にアクセス
 2. プロジェクト設定 → サービスアカウント
 3. 「新しい秘密鍵の生成」をクリック
 4. ダウンロードしたJSONファイルから以下の値を`.env`に設定：
@@ -131,14 +131,8 @@ ngrok起動後に表示されるHTTPS URLを、[Xaman Developer Portal](https://
 ### テストの実行
 
 ```bash
-# 全テストの実行
+# 全テストの実行（カバレッジの表示とLCOVレポートの生成も行う）
 bun run test
-
-# カバレッジ付きテスト実行
-bun run test:coverage
-
-# LCOVレポート生成
-bun run test:coverage:lcov
 ```
 
 ### テストカバレッジ
