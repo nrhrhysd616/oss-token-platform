@@ -132,20 +132,19 @@ XRPL Testnetは不定期にリセットされ、口座・トラストライン�
 
 1. `XRPL_RLUSD_ISSUER_TESTNET`を、[Ripple社のドキュメント](https://docs.ripple.com/products/stablecoin/developer-resources/rlusd-on-the-xrpl)にあるTestnetのアドレスに合わせる
    - `.env`のほか、VercelとGitHub ActionsのPreview環境の値も更新する
-2. 消えたIssuer / Treasuryウォレットに、faucetから入金する
+2. 下のコマンドで、消えたIssuer / Treasuryウォレットにfaucetから入金する
    - アドレスは変えない。変えると、登録済みプロジェクトのトークンを発行できなくなる
-
-   ```bash
-   # .env のウォレットを復旧
-   bun run wallets:restore:testnet
-
-   # .env.preview のウォレットを復旧
-   bun --env-file=.env.preview scripts/restore-testnet-wallets.ts
-   ```
-
 3. 最後に表示されるXRP/RLUSDレートが、実際の相場から大きく外れていないか確認する
    - 外れている場合は、`src/lib/pricing/rate-converter.ts`のTestnet用の倍率を見直す
 4. 寄付に使う個人のウォレットにも、[faucet](https://xrpl.org/resources/dev-tools/xrp-faucets)から入金し直す
+
+```bash
+# .env のウォレットを復旧
+bun run wallets:restore:testnet
+
+# .env.preview のウォレットを復旧
+bun --env-file=.env.preview scripts/restore-testnet-wallets.ts
+```
 
 ## 🧪 テスト
 
