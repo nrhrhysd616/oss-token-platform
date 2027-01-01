@@ -17,7 +17,8 @@ Claude Code と Codex が共通で読む、このリポジトリの作業ルー�
   XRPLへの接続が不要な変更では、`bun test tests/token-utils.test.ts` のように対象ファイルを指定する
 - `db:reset:dev`・`auth:reset:dev`・`reset:dev`・`reset:dev:safe` はFirebaseのデータを全削除する。
   ユーザーから明示的に頼まれたときだけ実行する
-  - `auth:reset:dev` の削除先は `firebase use` ではなく `.env` の `FIREBASE_PROJECT_ID` で決まる
+  - `auth:reset:dev` の削除先は `firebase use` ではなく `.env` の `FIREBASE_PROJECT_ID` で決まる。
+    development環境以外なら、スクリプトが削除前に中止する
 
 ## 秘密情報
 

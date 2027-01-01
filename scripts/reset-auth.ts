@@ -2,6 +2,7 @@
 
 import { initializeApp, cert } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
+import { assertDevelopmentProject } from './development-project'
 
 /**
  * Firebase Auth の全ユーザーを削除するスクリプト
@@ -10,6 +11,9 @@ import { getAuth } from 'firebase-admin/auth'
 
 async function resetFirebaseAuth(): Promise<void> {
   try {
+    // 削除先がdevelopment環境でなければ、接続する前に中止
+    assertDevelopmentProject()
+
     console.log('🔥 Firebase Auth リセット開始...')
 
     // Firebase Admin SDK初期化

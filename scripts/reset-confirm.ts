@@ -2,6 +2,7 @@
 
 import { execSync } from 'child_process'
 import { createInterface } from 'readline'
+import { assertDevelopmentProject, DEVELOPMENT_PROJECT_ID } from './development-project'
 
 /**
  * 確認プロンプト付きでFirebaseデータをリセットするスクリプト
@@ -20,6 +21,9 @@ function question(prompt: string): Promise<string> {
 
 async function confirmReset(): Promise<void> {
   try {
+    // Firestoreだけが先に消えないよう、どちらの削除も始める前に確認
+    assertDevelopmentProject()
+
     console.log('🔥 Firebase Development環境 データリセット')
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
     console.log('')
@@ -27,7 +31,7 @@ async function confirmReset(): Promise<void> {
     console.log('   • Firestore: 全てのコレクション・ドキュメント')
     console.log('   • Firebase Auth: 全てのユーザーアカウント')
     console.log('')
-    console.log('📋 対象環境: oss-token-platform-development')
+    console.log(`📋 対象環境: ${DEVELOPMENT_PROJECT_ID}`)
     console.log('')
 
     // 現在のFirebaseプロジェクトを確認
