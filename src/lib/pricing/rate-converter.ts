@@ -12,13 +12,7 @@ export async function getXRPToRLUSDRate(): Promise<ExchangeRate> {
   const xrplClient = getXRPLClient()
 
   try {
-    let rate = await xrplClient.getXRPToRLUSDRate()
-
-    // 2025/06/14現在、テストネットとメインネットでRLUSDの価格が2100倍異なるため、
-    // テストネットでは価格を2100倍してメインネットと同じスケールに調整
-    if (process.env.XRPL_NETWORK === 'testnet') {
-      rate = rate * 2100
-    }
+    const rate = await xrplClient.getXRPToRLUSDRate()
 
     return {
       rate,

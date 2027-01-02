@@ -135,7 +135,7 @@ XRPL Testnetは不定期にリセットされ、口座・トラストライン�
 2. 下のコマンドで、消えたIssuer / Treasuryウォレットにfaucetから入金する
    - アドレスは変えない。変えると、登録済みプロジェクトのトークンを発行できなくなる
 3. 最後に表示されるXRP/RLUSDレートが、実際の相場から大きく外れていないか確認する
-   - 外れている場合は、`src/lib/pricing/rate-converter.ts`のTestnet用の倍率を見直す
+   - レートは補正せずにトークン価格の計算に使う。外れていると、発行量もその分ずれる
 4. 寄付に使う個人のウォレットにも、[faucet](https://xrpl.org/resources/dev-tools/xrp-faucets)から入金し直す
 
 ```bash
